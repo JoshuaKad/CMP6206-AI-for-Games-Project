@@ -38,11 +38,14 @@ public class AiSensor : MonoBehaviour
             Scan();
         }
 
-        if (objects.Capacity > 0 && agentScript != null)
+        if (objects.Count > 0 && agentScript != null)
         {
-            agentScript.FollowPlayer();
+            agentScript.PlayerSpotted();
         }
-
+        else
+        {
+            agentScript.PlayerLost();
+        }
     }
 
     Mesh CreateWedgeMesh()
@@ -189,12 +192,6 @@ public class AiSensor : MonoBehaviour
         for (int i = 0; i < count; ++i)
         {
             Gizmos.DrawSphere(colliders[i].transform.position, 0.2f);
-        }
-
-        Gizmos.color = Color.green;
-        foreach (var obj in objects)
-        {
-            Gizmos.DrawSphere(obj.transform.position, 2f);
         }
     }
 }

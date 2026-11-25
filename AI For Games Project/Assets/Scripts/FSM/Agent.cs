@@ -5,7 +5,8 @@ public class Agent : MonoBehaviour
 {
     StateManager sm = new StateManager();
 
-    bool state_change = false;
+    private IdleState idleState;
+    private ChaseState chaseState;
 
     [SerializeField] float speed = 3.0f;
     [SerializeField] float rotationSpeed = 200.0f;
@@ -18,61 +19,15 @@ public class Agent : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        sm.ChangeState(new IdleState(this));
+        idleState = new IdleState(this);
+        chaseState = new ChaseState(this);
+        sm.ChangeState(idleState);
     }
 
     // Update is called once per frame
     void Update()
     {
         sm.Update();
-        if (this.transform.position.x > 5.0f && !state_change)
-        {
-            sm.ChangeState(new FleeState(this));
-            state_change = !state_change;
-        }
-        if (this.transform.position.x < 5.0f && state_change)
-        {
-            sm.ChangeState(new IdleState(this));
-            state_change = !state_change;
-        }
-
-        //follow player
-        if (player != null)
-        {
-            float angle = CalculateAngle();
-
-            Quaternion rotation = Quaternion.AngleAxis(angle, Vector3.up);
-
-            //transform.rotation = rotation;
-
-            // Check for the spacebar being pressed
-            if (Input.GetKeyDown(KeyCode.Space))
-            {
-                // Call Cross to calculate the cross product of the object's forward and right vectors
-                // What is the result?  What vector does it correspond to?
-                Cross(transform.forward, transform.right);
-
-                // Call CalculateDistance method
-                CalculateDistance();
-
-                // Call CalculateAngle method
-                CalculateAngle();
-            }
-
-            // Check for the T key being pressed
-            if (Input.GetKeyDown(KeyCode.T))
-            {
-                // Call CalculateAngle method
-                float angle_to_turn = CalculateAngle();
-                Vector3 directionToPlayer = player.transform.position - transform.position;
-                Vector3 cross = Cross(transform.forward, directionToPlayer);
-                if (cross.y < 0)
-                {
-                    angle_to_turn = -angle_to_turn;
-                }
-                this.transform.Rotate(0, angle_to_turn, 0);
-            }
-        }
     }
 
     public void FollowPlayer()
@@ -88,8 +43,14 @@ public class Agent : MonoBehaviour
         transform.position += transform.forward * speed * Time.deltaTime;
     }
 
-
-
+    public void PlayerSpotted()
+    {
+        sm.ChangeState(chaseState);
+    }
+    public void PlayerLost()
+    {
+        sm.ChangeState(idleState);
+    }
 
     Vector3 Cross(Vector3 v, Vector3 w)
     {
@@ -120,23 +81,13 @@ public class Agent : MonoBehaviour
         float dot = 0.0f;   // store the dot product
         float angle = 0.0f; // angle var to return
 
-        // TODO: Calculate the dot product of tF and sD
         dot = tF.x * sD.x + tF.y * sD.y + tF.z * sD.z;
 
-        // TODO: Calculate the angle between the two items - be careful it is in degs and not rads
         float tfLength = Mathf.Sqrt(tF.x * tF.x + tF.y * tF.y + tF.z * tF.z);
         float sDLength = Mathf.Sqrt(sD.x * sD.x + sD.y * sD.y + sD.z * sD.z);
-        angle = Mathf.Acos(dot / (tfLength * sDLength)) * Mathf.Rad2Deg;
-
-        // Output the angles to the console - these should be the same
-        //Debug.Log("Angle: " + angle);
-        // Output Unitys angle
-        //Debug.Log("Unity Angle: " + Vector3.Angle(tF, sD));
-
-        // Draw a ray showing the chibi's forward facing vector
-        //Debug.DrawRay(this.transform.position, tF * 10.0f, Color.green, 2.0f);
-        // Draw a ray showing the vector to the saught object
-        //Debug.DrawRay(this.transform.position, sD, Color.red, 2.0f);
+        if (tfLength * sDLength == 0) return 0f;
+        float cosVal = Mathf.Clamp(dot / (tfLength * sDLength), -1.0f, 1.0f);
+        angle = Mathf.Acos(cosVal) * Mathf.Rad2Deg;
 
         return angle;
     }

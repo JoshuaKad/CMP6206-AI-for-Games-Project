@@ -5,6 +5,7 @@ public class StateManager
     State currState;
     public void ChangeState(State newState)
     {
+        if (currState == newState) return;
         if (currState != null)
         {
             currState.Exit();

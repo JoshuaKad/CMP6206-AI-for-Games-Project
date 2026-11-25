@@ -11,7 +11,7 @@ public class IdleState : State
     }
     public override void Execute()
     {
-        Debug.Log("Entering Execute");
+        Debug.Log("Entering idle");
     }
     public override void Exit()
     {
