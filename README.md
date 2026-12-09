@@ -52,6 +52,9 @@ Will be using Github project boards to implement the use of KANBAN for the proje
 
 ## References
 https://medium.com/@parameesupipiinduwari/finite-state-machines-in-game-development-3c12dc4d667a
+
 https://medium.com/@eveciana21/new-input-system-smooth-movement-7ad38e81fb1b
+
 https://www.youtube.com/watch?v=znZXmmyBF-o
+
 https://www.geeksforgeeks.org/artificial-intelligence/intelligent-agent-in-ai/
