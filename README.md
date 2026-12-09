@@ -21,13 +21,13 @@ Created Github repository
 
 Created project scene
 
-Added finite state machines
+Implemented finite state machines with 2 current functional states: Idle and chase
 
-Started sensors implementation
+Completed sensors implementation, Sensors work by sensing if a player is withing the sight of the agent
 
 Added player movement
 
-Added Cinemachine camera
+Added Camera movement
 
 ## Research
 ### Finite state machines
@@ -37,6 +37,16 @@ Added Cinemachine camera
 
 • Managing AI states like patrolling, chasing, and attacking. 
 
+### Sensors
+• Agents have sensors or mechanisms to observe and perceive aspects of their environment
+
+• Sensors are tools that AI agent uses to perceive their environment
+
+• Sensors can be sight, hearing, smell, sound etc
+
+## Tutor Feedback
+The feedback from the tutor has stated about possible issues when implementing behaviour trees specifically within unity. I will work on this by attempting to implement behaviour trees within my project and troubleshooting any issues that may be faced.
+
 ## Methodology/planning
 Will be using Github project boards to implement the use of KANBAN for the project planning.
 
@@ -44,3 +54,4 @@ Will be using Github project boards to implement the use of KANBAN for the proje
 https://medium.com/@parameesupipiinduwari/finite-state-machines-in-game-development-3c12dc4d667a
 https://medium.com/@eveciana21/new-input-system-smooth-movement-7ad38e81fb1b
 https://www.youtube.com/watch?v=znZXmmyBF-o
+https://www.geeksforgeeks.org/artificial-intelligence/intelligent-agent-in-ai/
