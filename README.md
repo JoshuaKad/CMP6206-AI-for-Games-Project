@@ -25,6 +25,8 @@ Implemented finite state machines with 2 current functional states: Idle and cha
 
 Completed sensors implementation, Sensors work by sensing if a player is withing the sight of the agent
 
+Started A* pathfinding implementation
+
 Added player movement
 
 Added Camera movement
